@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Secure Product Connections</title>
+    <meta name="description" content="Connect safely with verified sellers and buyers.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="glass-panel"
+        style="position: fixed; top: 1rem; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; z-index: 100; padding: 1rem 2rem;">
+        <div class="flex justify-between items-center">
+            <div class="logo" style="font-weight: 700; font-size: 1.5rem;">
+                Nexus<span style="color: var(--color-primary);">.</span>
+            </div>
+            <div class="flex gap-md">
+                <a href="#products">Products</a>
+                <a href="#safety">Safety</a>
+                <a href="#community">Community</a>
+            </div>
+            <button class="btn btn-primary">Connect Wallet</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header style="padding-top: 10rem; padding-bottom: 5rem; min-height: 80vh; display: flex; align-items: center;">
+        <div class="container">
+            <div class="flex flex-col items-center text-center gap-md">
+                <div class="badge animate-fade-in">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    100% Secure & Verified
+                </div>
+                <h1 class="animate-fade-in delay-100">
+                    Connect with Confidence.<br>
+                    <span class="text-gradient">Trade with Trust.</span>
+                </h1>
+                <p class="animate-fade-in delay-200"
+                    style="max-width: 600px; color: var(--color-text-muted); font-size: 1.25rem;">
+                    The premium platform connecting discerning buyers with verified sellers.
+                    Experience seamless, secure transactions in a curated marketplace.
+                </p>
+                <div class="flex gap-sm animate-fade-in delay-300">
+                    <button class="btn btn-primary">Explore Products</button>
+                    <button class="btn glass-panel" style="color: white;">How it Works</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Products -->
+    <section id="products" class="container" style="padding: 5rem 1rem;">
+        <div class="flex justify-between items-center" style="margin-bottom: 3rem;">
+            <h2>Curated Finds</h2>
+            <a href="#" style="color: var(--color-primary);">View All &rarr;</a>
+        </div>
+
+        <div id="product-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+            <!-- Products will be injected here by JS -->
+        </div>
+    </section>
+
+    <!-- Connection Modal -->
+    <div id="connection-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 1000; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div class="glass-panel"
+            style="width: 90%; max-width: 500px; padding: 2rem; transform: scale(0.9); transition: transform 0.3s ease;">
+            <div class="flex justify-between items-center" style="margin-bottom: 1.5rem;">
+                <h3>Secure Connection</h3>
+                <button onclick="closeModal()"
+                    style="background: none; border: none; color: white; cursor: pointer; font-size: 1.5rem;">&times;</button>
+            </div>
+
+            <div id="modal-product-info"
+                style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-sm);">
+                <!-- Product info injected here -->
+            </div>
+
+            <div class="flex flex-col gap-sm">
+                <div class="flex items-center gap-sm" style="color: var(--color-secure);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <span style="font-size: 0.9rem;">End-to-end Encrypted Chat</span>
+                </div>
+                <textarea placeholder="Write a message to the seller..."
+                    style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 1rem; border-radius: var(--radius-sm); min-height: 100px; font-family: inherit; resize: vertical;"></textarea>
+                <button class="btn btn-primary" onclick="sendMessage()">Send Secure Message</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>
